@@ -1,29 +1,11 @@
 [
   {
-    "id": "cl-1796957843055-hlb3",
-    "title": "💻 Claude Code best practices: CLAUDE.md, hooks, checks | 10u",
-    "content": "Claude Code 技术干货\n\n# Claude Code best practices: what actually helps in 2026\nThe best Claude Code practices come down to four things, according to Anthropic's own guide. Tell Claude what it cannot see in the code. Give it a check that comes back pass or fail. Turn rules that can never be broken into hooks and deny rules instead of CLAUDE.md lines. And only change a default when a task costs more time, tokens or interruptions than it should. Much older advice, such as typing think hard or writing IMPORTANT in capitals, no longer helps with current models. [...] \n## Claude decides, or Claude Code enforces\nMost of the time you want Claude to decide, because it can see the code in front of it. Use the enforced kind only for things that must always or never happen. Anthropic's rule of thumb: if you keep adding emphasis to a CLAUDE.md line and Claude still misses it, the line belongs in a hook. And if you have hooks for mere preferences, delete them.\n\nSource: Best practices for Claude Code, Anthropic [...] \n## Best practice 1: tell Claude what it cannot see\n### Keep CLAUDE.md short\n- /init writes a starting version from your codebase; the work after that is mostly removing lines. Anthropic's memory guide recommends staying under 200.\n- /doctor suggests cuts, and /doctor prompt-audit flags lines written for older models, pointing at missing files, or contradicting each other.\n- Run /context all to confirm Claude loaded the file.\n- Personal preferences go in CLAUDE.local.md, added to .gitignore.",
-    "excerpt": "# Claude Code best practices: what actually helps in 2026\nThe best Claude Code practices come down to four things, according to Anthropic's own guide....",
-    "date": "2026-12-11T02:57:23.055Z",
-    "readTime": "5分钟",
-    "tags": [
-      "ClaudeCode",
-      "AI 编程",
-      "编程工具",
-      "技术干货",
-      "Hooks",
-      "Git",
-      "API"
-    ],
-    "source": "https://10u.dev/claude-code-best-practices"
-  },
-  {
-    "id": "cl-1796957843055-5ish",
+    "id": "cl-1797020146602-g1dd",
     "title": "💻 Claude Code Best Practices: Anthropic's Official Advice",
-    "content": "Claude Code 技术干货\n\nSummary: The Claude Code best practices Anthropic recommends in November 2026 come down to three moves: tell Claude what it cannot see in your code, give it a check it can run that returns pass or fail, and enforce the few rules that can never be broken with hooks, deny rules or managed settings instead of prompts. Keep CLAUDE.md short (Anthropic's memory guide suggests under 200 lines), use /clear between unrelated tasks, and put a person in charge of approving anything you cannot undo.",
+    "content": "Claude Code 技术干货\n\nSummary: The Claude Code best practices Anthropic recommends in November 2026 come down to three moves: tell Claude what it cannot see in your code, give it a check it can run that returns pass or fail, and enforce the few rules that can never be broken with hooks, deny rules or managed settings instead of prompts. Keep CLAUDE.md short (Anthropic's memory guide suggests under 200 lines), use /clear between unrelated tasks, and put a person in charge of approving anything you cannot undo. [...] \n# Which Old Claude Code Tips Can You Stop Using?\n| Old advice | What Anthropic says now | Do this instead |\n|---|---|---|\n| Tell Claude to keep going and not be lazy | Such lines are more likely to cause over-work than fix a stall | Give Claude a check to pass; use /goal or a Stop hook for unattended runs |\n| Describe your architecture in CLAUDE.md | Claude reads the repo itself | Only write down what is not in the repo | [...] \n# The Bottom Line\nThe 2026 Claude Code best practices are shorter than the lists that rank for them. Anthropic's own guidance says the defaults now handle most sessions, so your job is to fill three gaps: tell Claude what is not in the repo, give it a pass-or-fail check, and enforce the handful of true rules with hooks, deny rules or managed settings.",
     "excerpt": "Summary: The Claude Code best practices Anthropic recommends in November 2026 come down to three moves: tell Claude what it cannot see in your code, g...",
-    "date": "2026-12-11T02:57:23.055Z",
-    "readTime": "2分钟",
+    "date": "2026-12-11T20:15:46.602Z",
+    "readTime": "5分钟",
     "tags": [
       "ClaudeCode",
       "AI 编程",
@@ -34,61 +16,44 @@
     "source": "https://aibusinessweekly.net/p/claude-code-best-practices"
   },
   {
-    "id": "cl-1796957843055-zqa2",
-    "title": "💻 Best practices | Claude Code Guide",
-    "content": "Claude Code 技术干货\n\n# Best practices ​\n## Context and cost ​\n3. Keep CLAUDE.md lean. A \"bloated CLAUDE.md causes Claude to ignore your instructions.\" Litmus test for every line: would removing this cause a mistake? If not, cut it.\n4. Be specific. Vague prompts cost 50k+ extra tokens as Claude explores to fill the gaps you left. Precision is cheaper than re-rolling.\n5. Match the model to the job. (Community framing) Sonnet handles ~80% of work; reach for Opus on hard architecture or tricky bugs, Haiku for trivial tasks. See Cost optimization.",
-    "excerpt": "# Best practices ​\n## Context and cost ​\n3. Keep CLAUDE.md lean. A \"bloated CLAUDE.md causes Claude to ignore your instructions.\" Litmus test for ever...",
-    "date": "2026-12-11T02:57:23.055Z",
-    "readTime": "2分钟",
-    "tags": [
-      "ClaudeCode",
-      "AI 编程",
-      "编程工具",
-      "技术干货"
-    ],
-    "source": "https://bogdanmatasaru.github.io/claude-code-guide/best-practices"
-  },
-  {
-    "id": "cl-1796957843055-kv49",
-    "title": "💻 Claude Code Best Practices: 10 Habits From Anthropic's Docs · Taku",
-    "content": "Claude Code 技术干货\n\n# Claude Code Best Practices: 10 Habits From Anthropic's Docs\n01. Give Claude a check it can run\n02. Explore, then plan, then code\n03. Write specific prompts with real context\n04. Keep CLAUDE.md short\n05. Cut permission prompts without giving up control\n06. Course-correct early, and rewind freely\n07. Clear and compact context on purpose\n08. Push research into subagents\n09. Resume sessions instead of re-explaining\n10. Scale out with non-interactive mode and parallel sessions [...] \n## Keep CLAUDE.md short, and let hooks and skills carry the rest\n| Include | Leave out |\n|---|---|\n| Bash commands Claude can't guess | Anything Claude can figure out from the code |\n| Code style rules that differ from defaults | Standard language conventions |\n| Test instructions and preferred test runners | Detailed API docs (link to them instead) |\n| Repo etiquette like branch naming | Information that changes often |\n| Environment quirks and required env vars | File-by-file descriptions of the codebase | [...] \n- Must happen every time? Use a hook. CLAUDE.md is advisory; hooks are deterministic. Run `/hooks` to see what's configured.\n- Only relevant sometimes? Use a skill. Skills in `.claude/skills/` load on demand instead of in every session, and you can invoke one with `/skill-name`.",
-    "excerpt": "# Claude Code Best Practices: 10 Habits From Anthropic's Docs\n01. Give Claude a check it can run\n02. Explore, then plan, then code\n03. Write specific ...",
-    "date": "2026-12-11T02:57:23.055Z",
-    "readTime": "5分钟",
-    "tags": [
-      "ClaudeCode",
-      "AI 编程",
-      "编程工具",
-      "技术干货",
-      "Hooks",
-      "技能系统",
-      "AI 代理",
-      "API"
-    ],
-    "source": "https://taku.ai/blog/claude-code-best-practices"
-  },
-  {
-    "id": "cl-1796957843055-x0jy",
-    "title": "💻 Claude Code best practices | Code w/ Claude · DAREKM101",
-    "content": "Claude Code 技术干货\n\n# Claude Code best practices / Code w/ Claude\n## Best Practices for Coding with Claude: Insights from @anthropic-ai’s \"Code w/ Claude\" Conference\n### Key Insights and Takeaways\n- Effective prompt engineering is critical. Be explicit, detailed, and iterative.\n- Always validate AI-generated code. Human oversight remains essential for correctness and security.\n- Prioritize security. Be vigilant about potential insecure patterns and conduct regular audits.\n- Understand limitations. Recognize that AI outputs are plausible but not guaranteed accurate.\n- Integrate thoughtfully. Use Claude as an assistant, not a replacement, within your development workflow.\n*  ",
-    "excerpt": "# Claude Code best practices / Code w/ Claude\n## Best Practices for Coding with Claude: Insights from @anthropic-ai’s \"Code w/ Claude\" Conference\n### ...",
-    "date": "2026-12-11T02:57:23.055Z",
+    "id": "cl-1797020146602-u0l3",
+    "title": "💻 Claude Code Best Practices From Anthropic’s Own Docs - DEV Community",
+    "content": "Claude Code 技术干货\n\nAlmost every other tip follows from that: give Claude a way to verify its work, plan before coding, write specific prompts, keep your CLAUDE.md short, clear the session between unrelated tasks, and send investigation to subagents. This guide condenses the documented advice with the exact commands, and lists the failure patterns Anthropic names. [...] \n# Which mistakes does Anthropic warn about?\n- The kitchen-sink session that mixes unrelated tasks. Fix: /clear between tasks.\n- Repeated corrections instead of a clean restart. Fix: restart after two misses.\n- An over-specified CLAUDE.md. Fix: delete lines that change nothing.\n- The trust-then-verify gap, which means accepting output without checking. Fix: add a test or a screenshot.\n- Infinite exploration with no stopping point. Fix: scope the search or hand it to a subagent.",
+    "excerpt": "Almost every other tip follows from that: give Claude a way to verify its work, plan before coding, write specific prompts, keep your CLAUDE.md short,...",
+    "date": "2026-12-11T20:15:46.602Z",
     "readTime": "3分钟",
     "tags": [
       "ClaudeCode",
       "AI 编程",
       "编程工具",
-      "技术干货"
+      "技术干货",
+      "AI 代理"
     ],
-    "source": "https://www.darekm101.com/claude-code-best-practices-code-w-claude"
+    "source": "https://dev.to/abdullah_almania_be4b69d4/claude-code-best-practices-from-anthropics-own-docs-2n04"
   },
   {
-    "id": "cl-1796957841597-fnjc",
-    "title": "💻 Claude Code /batch: Migrate Entire Codebases in Parallel | vibecoding.ae",
-    "content": "Claude Code 技术干货\n\n# What does /batch actually do?\nFor each unit, Claude Code spins up a background agent inside an isolated git worktree, runs your project bootstrap (install, typecheck, whatever your `CLAUDE.md` tells it to run), completes the unit, runs tests, and opens a PR tagged with the batch ID. If a unit fails, the agent retries up to twice before surrendering that unit back to you with a detailed failure report.\n\nThe claude code batch command is not magic. It is aggressive parallelization on top of infrastructure that already existed.",
-    "excerpt": "# What does /batch actually do?\nFor each unit, Claude Code spins up a background agent inside an isolated git worktree, runs your project bootstrap (i...",
-    "date": "2026-12-11T02:57:21.597Z",
-    "readTime": "2分钟",
+    "id": "cl-1797020146602-27z2",
+    "title": "💻 Anthropic Claude Code Best Practices for 2026: Governance and Multi-Provider Routing",
+    "content": "Claude Code 技术干货\n\n# Anthropic Claude Code Best Practices for 2026: Governance and Multi-Provider Routing\n- Version-controlled configuration, least-privilege access, per-team budgets, multi-provider fallback, and audit logging are the core claude code best practices for enterprise teams in 2026.\n- Routing Anthropic Claude Code through an AI gateway like Bifrost adds only 11 microseconds of overhead per request at 5,000 requests per second while centralizing keys, budgets, and policy in one place. [...] \n## What Claude Code best practices cover in 2026\nAnthropic's own guidance in the Claude Code documentation focuses on workflow: writing good `CLAUDE.md` files, giving the agent the right context, and using tools deliberately. That guidance is correct and still applies. The governance layer sits on top of it. For engineering leaders standardizing Claude Code across teams, the enterprise best-practices hub covers the broader operating model, and this post drills into the governance and routing decisions specifically. [...] \n## Frequently Asked Questions\n### What are the most important Claude Code best practices for enterprise teams?\nThe most important claude code best practices for enterprise teams are version-controlled configuration, least-privilege credentials, per-team budgets, multi-provider routing with fallback, and centralized audit logging. Anthropic's documentation covers workflow practices like writing strong `CLAUDE.md` files, and a gateway layer such as Bifrost enforces the access, cost, and routing controls that make Claude Code safe to run at scale.",
+    "excerpt": "# Anthropic Claude Code Best Practices for 2026: Governance and Multi-Provider Routing\n- Version-controlled configuration, least-privilege access, per...",
+    "date": "2026-12-11T20:15:46.602Z",
+    "readTime": "6分钟",
+    "tags": [
+      "ClaudeCode",
+      "AI 编程",
+      "编程工具",
+      "技术干货",
+      "AI 代理"
+    ],
+    "source": "https://www.getmaxim.ai/articles/anthropic-claude-code-best-practices-for-2026-governance-and-multi-provider-routing"
+  },
+  {
+    "id": "cl-1797020146602-occh",
+    "title": "💻 Best practices for Claude Code — All Levels Guide (Free) | THE D*AI*LY BRIEF",
+    "content": "Claude Code 技术干货\n\n# Best practices for Claude Code\nby Anthropic\n\nAnthropic's own working patterns for agentic coding, organised around the one constraint that matters: the context window.\n\nStart LearningAdded Jul 12, 2026 · Updated Aug 24, 2026\n\n## Overview\n\nThe guide opens by naming its organising constraint: Claude's context window holds the entire conversation, every file read and every command output, and model performance degrades as it fills. Everything after follows from that. [...] \"Manage your session\" covers course-correcting with Esc, /clear between unrelated tasks, /compact, checkpoints and /rewind, and resuming named sessions. \"Automate and scale\" covers claude -p with JSON output, parallel sessions in git worktrees, a Writer/Reviewer pattern, fanning out across files with --allowedTools, auto mode and an adversarial review step. [...] \n## What You’ll Learn\n- ✓Manage context with /clear, /compact, checkpoints and targeted rewinds\n- ✓Delegate research to subagents so exploration never pollutes your main context\n- ✓Run non-interactive sessions with claude -p and scoped --allowedTools in CI\n- ✓Parallelise work across git worktrees using a Writer and Reviewer split\n- ✓Recognise five named failure patterns before they waste an entire session",
+    "excerpt": "# Best practices for Claude Code\nby Anthropic\n\nAnthropic's own working patterns for agentic coding, organised around the one constraint that matters: ...",
+    "date": "2026-12-11T20:15:46.602Z",
+    "readTime": "5分钟",
     "tags": [
       "ClaudeCode",
       "AI 编程",
@@ -97,14 +62,48 @@
       "AI 代理",
       "Git"
     ],
-    "source": "https://vibecoding.ae/blog/claude-code-batch-migrate-codebases"
+    "source": "https://www.beri.net/learning/anthropic-claude-code-best-practices"
   },
   {
-    "id": "cl-1796957841597-opyl",
+    "id": "cl-1797020146602-b6cd",
+    "title": "💻 Claude Code Best Practices - Practical Experience & Anthropic's Documentation",
+    "content": "Claude Code 技术干货\n\n# Claude Code Best Practices - Practical Experience & Anthropic's Documentation\nOne principle appears throughout the entire guide.\n\nDescribe the outcome, not the implementation.\n\nInstead of telling Claude exactly how to solve a problem, define the desired end state, the constraints, and how success should be verified. That gives the model more flexibility while keeping it aligned with your objective.\n\nAnother takeaway that stood out is the importance of context management.\n\nSeveral recommendations focus on keeping the model's attention where it belongs: [...] • Start unrelated work with a fresh context using /clear\n\n• Work inside the smallest possible project directory\n\n• Inspect loaded context with /context\n\n• Interrupt the model quickly if it starts making incorrect assumptions\n\nThe guide also encourages thinking of development as a series of small, verifiable iterations.",
+    "excerpt": "# Claude Code Best Practices - Practical Experience & Anthropic's Documentation\nOne principle appears throughout the entire guide.\n\nDescribe the outco...",
+    "date": "2026-12-11T20:15:46.602Z",
+    "readTime": "3分钟",
+    "tags": [
+      "ClaudeCode",
+      "AI 编程",
+      "编程工具",
+      "技术干货"
+    ],
+    "source": "https://www.linkedin.com/pulse/claude-code-best-practices-practical-experience-rodrigo-can%C3%A1rio-euldf"
+  },
+  {
+    "id": "cl-1797020143680-wtp1",
+    "title": "💻 Claude Code /batchの使い方｜Message Batches APIとの違い・並列実行【2026年版】",
+    "content": "Claude Code 技术干货\n\n# Claude Code /batchの使い方｜Message Batches APIとの違い・並列実行【2026年版】\n## Claude Code /batch と Message Batches API・claude -p の違い\n| 項目 | Claude Code /batch | claude -p（ヘッドレスモード） | Message Batches API |\n| --- | --- | --- | --- |\n| 提供形態 | Claude Codeのスラッシュコマンド（Skill） | Claude CodeのCLI起動オプション | Anthropic Claude APIの機能 |\n| 何をするか | 指示内容を調査し、コードベースを5〜30個の独立した作業単位に分解。単位ごとに専用のバックグラウンドサブエージェントを起動し、隔離されたgit worktree上で実装・テスト・変更の公開まで行う | 対話モードを使わず、1つのプロンプトに対する応答を出力して終了する | Claudeモデルへのメッセージリクエストを最大10万件（または256MBのいずれか早い方）までまとめて送信し、非同期でまとめて処理する | [...] \n| 典型的な用途 | 大規模リファクタリング、フレームワーク移行など、コードベース単位の並列実装 | 自動化スクリプト、パイプライン処理、CI連携 | 大量データの一括評価・分類・要約などAPIリクエストのコスト最適化 |\n| 前提条件 | gitリポジトリ（git以外はworktreeを作るWorktreeCreateフック＋v2.1.281以降） | 特になし（CLI単体で実行可） | Anthropic APIキーによるAPI利用契約 |\n| コスト | 追加課金なし（通常のClaude Code利用の一部。ただし並列実行のぶん消費トークン量は増える点に注意） | 同左 | 通常のAPI料金から50%割引（Anthropic公式発表）。ほとんどのバッチは1時間以内に完了し、全件完了または24時間経過のいずれか早い時点で結果を取得可能 | [...] \n## 各コマンドの使い方\n### `/batch`\nいつ：フレームワーク移行・命名規則の統一・型定義の一括追加など、複数ファイルにまたがる大規模リファクタリングを一気に進めたいときに使う。手作業では何日もかかる作業を並列化して短時間で完遂できる。  \n 実例：`/batch migrate src/ from Solid to React` と入力すると、まずClaudeがsrc/以下を解析して「コンポーネント層・ルーティング・状態管理・テスト」などの独立ユニットに分解した計画を提示し、承認するとユニットごとにサブエージェントが立ち上がり、それぞれが実装・テスト・変更の公開まで並行して進める。  \n コツ：gitリポジトリ（またはWorktreeCreateフック）が必要で、未コミットの変更が多いと分解計画が不正確になるため、/batchを呼ぶ前にはstashかコミットで作業ツリーをクリーンにしておくこと。\n\n/batch：大規模変更を5〜30の単位に分割し並列実行\n\n/batch：大規模変更を5〜30の単位に分割し並列実行",
+    "excerpt": "# Claude Code /batchの使い方｜Message Batches APIとの違い・並列実行【2026年版】\n## Claude Code /batch と Message Batches API・claude -p の違い\n| 項目 | Claude Code /batch | cl...",
+    "date": "2026-12-11T20:15:43.680Z",
+    "readTime": "5分钟",
+    "tags": [
+      "ClaudeCode",
+      "AI 编程",
+      "编程工具",
+      "技术干货",
+      "技能系统",
+      "命令行",
+      "Git",
+      "API"
+    ],
+    "source": "https://crystal-method.com/blog/claude-code-batch-parallel"
+  },
+  {
+    "id": "cl-1797020143680-6xna",
     "title": "💻 What is /batch Command in Claude Code | ClaudeLog",
     "content": "Claude Code 技术干货\n\n# What is /batch Command in Claude Code\nThe `/batch` command bundles multiple slash commands into a single execution. Introduced in v2.1.63, it streamlines workflows that require running several commands in sequence.\n\n+Your Logo ($100)\n\nPiebald\n\nPiebald\n\nVerdent\n\nVerdent\n\nOpenCues\n\n### How to Use It​\n\n`# Run multiple slash commands in sequence /batch /context /stats /model`\n\n### Use Cases​\n\nSession Diagnostics:\n\n`# Check context, stats, and model in one command /batch /context /stats` [...] Workflow Automation: Bundle frequently-used command sequences into single `/batch` calls for consistent execution.\n\n### Behavior​\n\nCommands in a `/batch` execute sequentially in the order specified. Each command completes before the next begins.\n\nCommand Bundling\n\nUse /batch to create reusable command sequences for common diagnostic or setup workflows.\n\nBundled Execution\n\nThe /batch command combines multiple slash commands into a single execution for efficient workflow automation.",
     "excerpt": "# What is /batch Command in Claude Code\nThe `/batch` command bundles multiple slash commands into a single execution. Introduced in v2.1.63, it stream...",
-    "date": "2026-12-11T02:57:21.597Z",
+    "date": "2026-12-11T20:15:43.680Z",
     "readTime": "4分钟",
     "tags": [
       "ClaudeCode",
@@ -115,11 +114,11 @@
     "source": "https://www.claudelog.com/faqs/what-is-batch-command-in-claude-code"
   },
   {
-    "id": "cl-1796957841597-eugq",
+    "id": "cl-1797020143680-s1k6",
     "title": "💻 What Is Claude Code /simplify and /batch? The Built-In Commands That Fix Overengineering | MindStudio",
     "content": "Claude Code 技术干货\n\n# What Is Claude Code /simplify and /batch? The Built-In Commands That Fix Overengineering\n## When Code Gets Too Complicated\nClaude Code tackles this with two commands worth knowing: `/simplify` and `/batch`. The `/simplify` command analyzes code and surfaces concrete ways to reduce complexity without changing behavior. The `/batch` command lets you run operations across multiple files simultaneously, so large refactors don’t require running the same prompt over and over.\n\nHere’s how both work and when to use them. [...] \n## The /batch Command: Running Refactors at Scale\n### What /batch Does\n`/batch` is designed for situations where you need to apply the same operation across many files or make multiple related changes simultaneously. Instead of running the same prompt file by file, you describe what you want done, tell Claude Code which files to target, and it handles execution in parallel.\n\nThis matters when you’re doing things like: [...] \n## Other agents start typing. Remy starts asking.\n### How /batch Works Under the Hood\nWhen you invoke `/batch`, Claude Code breaks your task into discrete units — one per file, or one per defined scope — and runs them concurrently using multiple Claude instances. Each subagent operates independently on its assigned scope.",
     "excerpt": "# What Is Claude Code /simplify and /batch? The Built-In Commands That Fix Overengineering\n## When Code Gets Too Complicated\nClaude Code tackles this ...",
-    "date": "2026-12-11T02:57:21.597Z",
+    "date": "2026-12-11T20:15:43.680Z",
     "readTime": "5分钟",
     "tags": [
       "ClaudeCode",
@@ -131,11 +130,11 @@
     "source": "https://www.mindstudio.ai/blog/claude-code-simplify-batch-commands"
   },
   {
-    "id": "cl-1796957841597-s6fr",
+    "id": "cl-1797020143680-mvcn",
     "title": "💻 Claude Code Batch File Processing (2026) | Claude Code Guides",
     "content": "Claude Code 技术干货\n\n# Claude Code Batch File Processing (2026)\n## The Core Pattern: Iterative Processing with Claude Skills\nA typical batch workflow follows three steps: first, collect the files you need to process using glob patterns or grep searches. Second, define your transformation rules in a skill or through explicit instructions. Third, let Claude execute the changes with confirmation at logical checkpoints. [...] \n## Best Practices for Batch Operations\nUse Claude’s built-in confirmation prompts wisely. For critical operations, ask Claude to show you the planned changes before applying them. The bash tool can help you create backups:\n\n`Backup before batch operations cp -r src src.backup.$(date +%Y%m%d)`\n\nDocument your batch processing skills for team reuse. A well-documented skill with clear tool requirements becomes a valuable asset for your entire development team. [...] Keep batch sizes manageable. Processing 20 files at a time with a pause to review is safer than processing 500 in one go. Context windows have limits, and reviewing 500 diffs in one output is impractical regardless of those limits.\n\n## Handling Errors Gracefully\n\nBatch operations will encounter errors, locked files, encoding issues, permission problems. Design your workflows to handle these gracefully.\n\nOne approach involves processing files in smaller chunks with error logging:",
     "excerpt": "# Claude Code Batch File Processing (2026)\n## The Core Pattern: Iterative Processing with Claude Skills\nA typical batch workflow follows three steps: ...",
-    "date": "2026-12-11T02:57:21.597Z",
+    "date": "2026-12-11T20:15:43.680Z",
     "readTime": "5分钟",
     "tags": [
       "ClaudeCode",
@@ -147,18 +146,17 @@
     "source": "https://claudecodeguides.com/claude-code-batch-file-processing-workflow"
   },
   {
-    "id": "cl-1796957841597-fugc",
+    "id": "cl-1797020143680-wxlb",
     "title": "💻 Claude Code /batch vs claude -p: Parallel Changes or CI Automation - SmartScope",
-    "content": "Claude Code 技术干货\n\nSmartScope · Generative AI\n\n# Claude Code /batch vs claude -p: Parallel Changes or CI Automation\n\nChoose Claude Code /batch for 5–30 worktree-isolated agents and pull requests, or claude -p for scripts and CI. Includes current limits and safe use cases.\n\nClaude Code has two different ways to run work at scale. Use `/batch` to split one repository-wide change across independent worktrees and pull requests. Use `claude -p` when a script or CI job needs one non-interactive result. [...] \n## /batch Command: Parallel Execution of Large-Scale Code Changes\n### Basic Usage\n`/batch` is a bundled skill invoked with slash-command syntax inside an interactive Claude Code session.1 It researches the repository, proposes 5–30 independent units, waits for plan approval, and then creates one worktree-isolated background agent per unit.2 [...] `/batch migrate from React to Vue /batch replace all uses of lodash with native equivalents /batch add type annotations to all untyped function parameters /batch rename all database columns from camelCase to snake_case`\n\nWhen executed, an internal orchestrator agent launches and processes the work in three phases.\n\n### The Three Internal Phases\n\nPhase 1: Research and Plan",
+    "content": "Claude Code 技术干货\n\nSmartScope · Generative AI\n\n# Claude Code /batch vs claude -p: Parallel Changes or CI Automation\n\nChoose Claude Code /batch for 5–30 worktree-isolated agents and pull requests, or claude -p for scripts and CI. Includes current limits and safe use cases.\n\nClaude Code has two different ways to run work at scale. Use `/batch` to split one repository-wide change across independent worktrees and pull requests. Use `claude -p` when a script or CI job needs one non-interactive result.",
     "excerpt": "SmartScope · Generative AI\n\n# Claude Code /batch vs claude -p: Parallel Changes or CI Automation\n\nChoose Claude Code /batch for 5–30 worktree-isolated...",
-    "date": "2026-12-11T02:57:21.597Z",
-    "readTime": "5分钟",
+    "date": "2026-12-11T20:15:43.680Z",
+    "readTime": "2分钟",
     "tags": [
       "ClaudeCode",
       "AI 编程",
       "编程工具",
       "技术干货",
-      "技能系统",
       "AI 代理"
     ],
     "source": "https://smartscope.blog/en/generative-ai/claude/claude-code-batch-processing"
