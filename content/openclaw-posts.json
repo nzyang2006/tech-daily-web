@@ -1,42 +1,10 @@
 [
   {
-    "id": "op-1797318604665-lt21",
-    "title": "🦞 Connect OpenClaw to Telegram and Discord: Complete Integration Guide | Youmake Blog",
-    "content": "OpenClaw 技术干货\n\n# Telegram Integration\n## Step 2: Configure OpenClaw\n`openclaw configure --section telegram`\n\nEnter your bot token when prompted. Or edit your config:\n\n`{ \"channels\": { \"telegram\": { \"token\": \"YOUR_BOT_TOKEN\", \"ownerIds\": [123456789] } } }`\n\nThe `ownerIds` array contains Telegram user IDs who can use the bot. Find yours by messaging `@userinfobot`.\n\n### Step 3: Start and Test\n\n`openclaw gateway start`\n\nMessage your bot on Telegram. Say \"Hello!\" and watch the magic happen. [...] \n# Discord Integration\n## Step 3: Configure OpenClaw\n`openclaw configure --section discord`\n\nOr edit your config:\n\n`{ \"channels\": { \"discord\": { \"token\": \"YOUR_DISCORD_BOT_TOKEN\", \"ownerIds\": [\"your_discord_user_id\"] } } }`\n### Discord Features\n- Server channels: Respond in specific channels\n- DMs: Private conversations\n- Threads: Keep conversations organized\n- Reactions: React to messages with emojis\n- Slash commands: Use `/command` syntax [...] \n\n# Multi-Channel Setup\nRun both Telegram and Discord simultaneously:\n\n`{ \"channels\": { \"telegram\": { \"token\": \"TELEGRAM_TOKEN\", \"ownerIds\": [123456789] }, \"discord\": { \"token\": \"DISCORD_TOKEN\", \"ownerIds\": [\"987654321\"] } } }`\n\nOpenClaw maintains separate conversation contexts for each channel while sharing the same skills and capabilities.\n## Best Practices\n\n### Security\n- Never share your bot tokens\n- Use `ownerIds` to restrict access\n- Review messages in group settings",
-    "excerpt": "# Telegram Integration\n## Step 2: Configure OpenClaw\n`openclaw configure --section telegram`\n\nEnter your bot token when prompted. Or edit your config:...",
-    "date": "2026-12-15T07:10:04.665Z",
-    "readTime": "5分钟",
-    "tags": [
-      "OpenClaw",
-      "AI 工具",
-      "自动化",
-      "技术干货",
-      "技能系统"
-    ],
-    "source": "https://blog.youmake.dev/articles/openclaw-telegram-discord-integration"
-  },
-  {
-    "id": "op-1797318604665-kz1l",
-    "title": "🦞 OpenClaw WhatsApp, Telegram, and Discord: Connection",
-    "content": "OpenClaw 技术干货\n\n# OpenClaw WhatsApp, Telegram, and Discord: connexion\nDirect response\n\nOpenClaw connects to WhatsApp by linking an account via QR code, like WhatsApp Web; to Telegram with a bot token created through @BotFather; and to Discord with a bot created in the Developer Portal. Its Gateway must run continuously on your machine. By default, an unknown sender receives a pairing code instead of a reply. The documentation recommends starting with Telegram, the simplest option. [...] \n## #How do you connect OpenClaw to Telegram with BotFather?\nOpenClaw's Telegram channel supports direct messages and groups through the grammY library. The default transport is long polling: the Gateway polls Telegram's servers, so you don't need to open a port on your router. Webhook mode remains optional.\n1. 01\nCreate the bot\n   \n   In Telegram, message @BotFather (double-check the exact handle), send /newbot, answer the prompts, and save the token that's displayed.\n2. 02 [...] \nGive the token to OpenClaw\n   \n   Run openclaw channels add --channel telegram --token followed by the token: the command writes it to the configuration.\n3. 03\nCheck the channel\n   \n   Run openclaw channels status --probe. A running Gateway applies the configuration live; otherwise, start openclaw gateway.\n4. 04\nApprove your first message\n   \n   Message your bot, then run openclaw pairing list telegram and openclaw pairing approve telegram followed by the code, which is valid for 1 hour.\n5. 05",
-    "excerpt": "# OpenClaw WhatsApp, Telegram, and Discord: connexion\nDirect response\n\nOpenClaw connects to WhatsApp by linking an account via QR code, like WhatsApp ...",
-    "date": "2026-12-15T07:10:04.665Z",
-    "readTime": "5分钟",
-    "tags": [
-      "OpenClaw",
-      "AI 工具",
-      "自动化",
-      "技术干货",
-      "Hooks"
-    ],
-    "source": "https://bestllmfor.com/guide/openclaw-whatsapp-telegram-discord"
-  },
-  {
-    "id": "op-1797318604665-p149",
+    "id": "op-1797378935338-w9xr",
     "title": "🦞 OpenClaw Channels – Telegram, Discord, WhatsApp, Matrix, Slack & More",
     "content": "OpenClaw 技术干货\n\n# 📱 Channels\nConnect your OpenClaw agent to messaging platforms. Chat from your pocket.\n\n## Telegram\n\nRecommended\n\nThe most feature-rich channel. Supports DMs, groups, inline buttons, reactions, and rich media.\n#### Setup Steps\n1. Create a bot via @BotFather on Telegram\n2. Copy your bot token\n3. Run the configuration: `openclaw configure --section channels`\n4. Paste your bot token when prompted\n5. Restart the gateway: `openclaw gateway restart`\n6. Message your bot to start chatting! [...] \n\n#### Features\n\nUses WhatsApp Web protocol via Baileys. Requires QR code pairing.\n\n`openclaw channels login`\n\nScan the QR code with WhatsApp on your phone.\n\n### Discord\n\nFull Discord bot integration with DMs and server channels.\n\n`openclaw configure --section channels`\n\nCreate a bot at Discord Developer Portal, then follow the Discord setup guide for intents, pairing, guild allowlists, and threads. [...] \n### More Channels\nUse `openclaw configure --section channels` for guided setup where available.\n\n## 💡 Pro Tips\n\n#### Use Multiple Channels\n\nOpenClaw can run all channels simultaneously. Message from Telegram, respond via Discord — your agent handles it all.\n\n#### Group Chat Best Practices\n\nIn groups, use mention-based activation (`@yourbot`) to avoid the agent responding to every message.",
     "excerpt": "# 📱 Channels\nConnect your OpenClaw agent to messaging platforms. Chat from your pocket.\n\n## Telegram\n\nRecommended\n\nThe most feature-rich channel. Sup...",
-    "date": "2026-12-15T07:10:04.665Z",
+    "date": "2026-12-15T23:55:35.338Z",
     "readTime": "5分钟",
     "tags": [
       "OpenClaw",
@@ -48,58 +16,76 @@
     "source": "https://openclaw.com.au/channels"
   },
   {
-    "id": "op-1797318604665-w6ny",
-    "title": "🦞 Acoplamiento de canales - OpenClaw",
-    "content": "OpenClaw 技术干货\n\n# Acoplamiento de canales\n## Por qué usarlo\n1. Iniciar una tarea de agente desde Telegram.\n2. Pasar a Discord, donde se coordina el trabajo.\n3. Enviar `/dock_discord` desde el chat directo de Telegram.\n4. Mantener la misma sesión de OpenClaw, pero recibir las respuestas futuras en Discord.",
-    "excerpt": "# Acoplamiento de canales\n## Por qué usarlo\n1. Iniciar una tarea de agente desde Telegram.\n2. Pasar a Discord, donde se coordina el trabajo.\n3. Enviar...",
-    "date": "2026-12-15T07:10:04.665Z",
-    "readTime": "1分钟",
-    "tags": [
-      "OpenClaw",
-      "AI 工具",
-      "自动化",
-      "技术干货",
-      "AI 代理"
-    ],
-    "source": "https://docs.openclaw.ai/es/concepts/channel-docking"
-  },
-  {
-    "id": "op-1797318604665-ly5l",
-    "title": "🦞 OpenClaw 채널: WhatsApp, Telegram 등 20개 이상 앱 연결",
-    "content": "OpenClaw 技术干货\n\n# 멀티 채널 채팅 지원\nWhatsApp, Telegram, Discord를 동시에 운영하세요. OpenClaw가 채팅별로 메시지를 자동 라우팅합니다.\n\n이미 사용 중인 20개 이상의 채팅 앱에 OpenClaw를 연결하세요. WhatsApp, Telegram, Discord, Slack, Signal 등. 모두 단일 Gateway를 통해, 모두 자체 호스팅으로.\n\n하나의 AI 어시스턴트, 모든 채팅 플랫폼. OpenClaw 채널이 강력한 이유를 알아보세요.\n\n자체 호스팅 Gateway로 메시지가 서버에 보관됩니다. 제3자 데이터 수집이 없습니다.\n\n모든 채팅 플랫폼에서 동일한 AI 어시스턴트, 동일한 메모리. 어디서나 일관된 컨텍스트를 제공합니다. [...] 어떤 OpenClaw 채널을 시작할지 모르겠나요? 고려해야 할 핵심 요소를 소개합니다.\n\n사용자가 어디서 채팅하는지 고려하세요. WhatsApp은 많은 지역에서 주류, Telegram은 기술 사용자에게 인기, Discord는 커뮤니티에 적합합니다. 사용자에게 맞는 OpenClaw 채널을 선택하세요.\n\n팁: 타깃 사용자가 매일 사용하는 플랫폼부터 시작하세요.\n\nTelegram과 Discord가 가장 쉬운 OpenClaw 채널입니다 — Bot Token만 만들면 됩니다. WhatsApp과 Slack은 더 많은 OAuth/QR 설정이 필요합니다. Signal과 iMessage는 추가 시스템 구성이 필요합니다.\n\n초보자: Telegram(쉬움). 경험자: WhatsApp(보통).\n\n모든 채널은 OpenClaw Gateway를 통해 셀프 호스팅됩니다. 최고의 프라이버시를 위해 Signal은 종단간 암호화를 제공합니다. Matrix는 연합형 분산 통신을 제공합니다. [...] 높은 프라이버시: Signal &gt; Matrix &gt; Telegram. 기업 준수: Teams &gt; Slack.\n\n리치 미디어가 필요하신가요? WhatsApp과 Telegram은 이미지, 음성, 파일을 지원합니다. 스레드가 필요하신가요? Discord와 Slack이 탁월합니다. 그룹 채팅은 대부분의 OpenClaw 채널이 지원합니다.\n\n풀 기능: Discord, Slack. 미디어 중심: WhatsApp, Telegram.\n\nOpenClaw 채널 및 채팅 플랫폼 통합에 대한 일반적인 질문입니다.\n\nTelegram이 가장 쉽습니다. @BotFather를 통해 봇을 생성하고 토큰을 받으면 바로 사용할 수 있습니다. QR 스캔이나 복잡한 OAuth 절차가 필요 없습니다.\n\nOpenClaw는 자체 호스팅 방식이므로 모든 메시지가 자신의 서버를 통해 전달됩니다. 제3자에게 데이터가 전송되지 않습니다. 추가 보안을 위해 DM 페어링과 화이트리스트를 사용하세요.",
-    "excerpt": "# 멀티 채널 채팅 지원\nWhatsApp, Telegram, Discord를 동시에 운영하세요. OpenClaw가 채팅별로 메시지를 자동 라우팅합니다.\n\n이미 사용 중인 20개 이상의 채팅 앱에 OpenClaw를 연결하세요. WhatsApp, Telegram, Disc...",
-    "date": "2026-12-15T07:10:04.665Z",
-    "readTime": "5分钟",
+    "id": "op-1797378935338-ozrq",
+    "title": "🦞 OpenClaw Multi-Channel Setup: Telegram, WhatsApp, and Discord | Easton",
+    "content": "OpenClaw 技术干货\n\n# OpenClaw Multi-Platform Configuration: Managing AI Assistants Across 13 Channels\nA cross-platform AI assistant should recognize you everywhere. OpenClaw’s Channel layer solves this with message normalization: deploy once, connect Telegram, WhatsApp, Discord, Slack, and 9 other platforms, with conversations synced. Stickers, embeds, and voice notes all map to one format.\n\nThis article covers setup for three platforms—Telegram (~5 minutes for a token), WhatsApp (QR pairing), and Discord (bot permissions)—plus cross-platform session sync and security configuration. [...] \n## The Secret of Session Management—Making AI Remember You Across All Platforms\n### Cross-Platform Identity Linking\nSometimes you want OpenClaw to know that “Telegram’s @username and WhatsApp’s +86xxx are the same person.”\n\nConfigure `session.identityLinks`:\n\n`session: identityLinks: - platforms: telegram: \"@your_username\" whatsapp: \"+8613800138000\" discord: \"123456789012345678\" # Discord User ID`\n\nThis way, no matter which platform you message from, OpenClaw knows it’s you and continues the same session.",
+    "excerpt": "# OpenClaw Multi-Platform Configuration: Managing AI Assistants Across 13 Channels\nA cross-platform AI assistant should recognize you everywhere. Open...",
+    "date": "2026-12-15T23:55:35.338Z",
+    "readTime": "4分钟",
     "tags": [
       "OpenClaw",
       "AI 工具",
       "自动化",
       "技术干货"
     ],
-    "source": "https://open-claw.me/ko/channels"
+    "source": "https://eastondev.com/blog/en/posts/ai/20260205-openclaw-multi-channel-config"
   },
   {
-    "id": "op-1797318603495-2j2i",
-    "title": "🦞 Scheduling Cron Jobs in OpenClaw: Complete Tutorial",
-    "content": "OpenClaw 技术干货\n\n# Scheduling Cron Jobs in OpenClaw: Complete Tutorial\n## The Overlap Problem (And How to Fix It)\nOpenClaw gives you three strategies:\n```javascript\n// Skip the new run if previous is still active\ncron.schedule('0 * * * *', processData, {\n  overlap: 'skip'\n});\n\n// Queue the new run to execute after the current one finishes\ncron.schedule('0 * * * *', processData, {\n  overlap: 'queue'\n});\n\n// Allow concurrent runs (only if your job is truly idempotent)\ncron.schedule('0 * * * *', processData, {\n  overlap: 'allow'\n});\n```",
-    "excerpt": "# Scheduling Cron Jobs in OpenClaw: Complete Tutorial\n## The Overlap Problem (And How to Fix It)\nOpenClaw gives you three strategies:\n```javascript\n//...",
-    "date": "2026-12-15T07:10:03.495Z",
-    "readTime": "2分钟",
+    "id": "op-1797378935338-itri",
+    "title": "🦞 Connect OpenClaw to Telegram and Discord: Complete Integration Guide | Youmake Blog",
+    "content": "OpenClaw 技术干货\n\n# Connect OpenClaw to Telegram and Discord: Complete Integration Guide\n## Telegram Integration\n### Step 1: Create a Telegram Bot\n1. Open Telegram and search for `@BotFather`\n2. Send `/newbot`\n3. Choose a name (e.g., \"My OpenClaw Assistant\")\n4. Choose a username (must end in `bot`, e.g., `myopenclaw_bot`)\n5. Copy the API token BotFather gives you [...] \n### Telegram Features\n* Private chats: Direct conversation with your assistant\n* Group chats: Add the bot to groups (it can be selective about when to respond)\n* Inline mode: Use `@yourbot query` in any chat\n* File sharing: Send images, documents for the AI to analyze\n* Voice messages: Send voice notes (with Whisper skill)\n## Discord Integration\n\nDiscord is perfect for community servers or personal productivity servers. [...] \n## Multi-Channel Setup\nRun both Telegram and Discord simultaneously:\n```\n{ \"channels\": { \"telegram\": { \"token\": \"TELEGRAM_TOKEN\", \"ownerIds\": [123456789] }, \"discord\": { \"token\": \"DISCORD_TOKEN\", \"ownerIds\": [\"987654321\"] } } } \n```",
+    "excerpt": "# Connect OpenClaw to Telegram and Discord: Complete Integration Guide\n## Telegram Integration\n### Step 1: Create a Telegram Bot\n1. Open Telegram and ...",
+    "date": "2026-12-15T23:55:35.338Z",
+    "readTime": "4分钟",
     "tags": [
       "OpenClaw",
       "AI 工具",
       "自动化",
       "技术干货",
-      "定时任务"
+      "技能系统",
+      "API"
     ],
-    "source": "https://www.shopclawmart.com/blog/cron-jobs-openclaw-tutorial"
+    "source": "https://blog.youmake.dev/articles/openclaw-telegram-discord-integration"
   },
   {
-    "id": "op-1797318603495-85po",
+    "id": "op-1797378935338-pmch",
+    "title": "🦞 Best Chat App for OpenClaw: Telegram, Discord, or Slack? | Stack Junkie",
+    "content": "OpenClaw 技术干货\n\n# Best Chat App for OpenClaw: Telegram, Discord, or Slack?\n## Telegram: why most people start here\nTelegram is the fastest, most stable path to a working OpenClaw setup. It uses the official Telegram Bot API via grammY, runs on long-polling by default, and doesn't need a public IP address or a webhook server. Setup takes about five minutes: create a bot via `/newbot` in BotFather, get your token, add it to `openclaw.json`, and start the gateway. [...] There's no `openclaw channels login` step for Telegram. The token goes directly into your config. That's one less thing to mess up.\n\nStability ratings put Telegram at the top tier alongside Discord and Slack. It doesn't use an unofficial library, it doesn't need a QR scan to link, and it doesn't require a separate phone number. For a solo developer running OpenClaw on a VPS, Telegram removes all the friction that other channels add. [...] \n## Running multiple OpenClaw channels at once\nA practical setup: Telegram for personal messages on your phone, Discord for team workflows. Both connect to the same agent. Your agent sees messages from both.\n\nIf you want to add a second channel without losing your first, you just add the new channel config to `openclaw.json` and restart the gateway. No migration needed.\n\nSee How to Run Multiple OpenClaw Agents on a Single Server for the full setup.",
+    "excerpt": "# Best Chat App for OpenClaw: Telegram, Discord, or Slack?\n## Telegram: why most people start here\nTelegram is the fastest, most stable path to a work...",
+    "date": "2026-12-15T23:55:35.338Z",
+    "readTime": "5分钟",
+    "tags": [
+      "OpenClaw",
+      "AI 工具",
+      "自动化",
+      "技术干货",
+      "Hooks",
+      "AI 代理",
+      "API"
+    ],
+    "source": "https://www.stack-junkie.com/blog/which-chat-app-works-best-with-openclaw"
+  },
+  {
+    "id": "op-1797378935338-cnvy",
+    "title": "🦞 How to Connect OpenClaw to Telegram? Messaging Bot Integration Guide | SafeClaw Blog",
+    "content": "OpenClaw 技术干货\n\n# How to Connect OpenClaw to Telegram? Messaging Bot Integration Guide\n## Frequently Asked Questions\n### Can I use the same OpenClaw instance for Telegram and Discord simultaneously?\nYes. OpenClaw supports multiple channels running at the same time. Configure both the Telegram and Discord channels in your openclaw.json file, and the gateway routes messages from each platform independently.",
+    "excerpt": "# How to Connect OpenClaw to Telegram? Messaging Bot Integration Guide\n## Frequently Asked Questions\n### Can I use the same OpenClaw instance for Tele...",
+    "date": "2026-12-15T23:55:35.338Z",
+    "readTime": "2分钟",
+    "tags": [
+      "OpenClaw",
+      "AI 工具",
+      "自动化",
+      "技术干货"
+    ],
+    "source": "https://safeclaw.io/blog/openclaw-telegram"
+  },
+  {
+    "id": "op-1797378933005-cqgc",
     "title": "🦞 OpenClaw Cron Jobs: Proactive AI Automation | ClawHosters",
     "content": "OpenClaw 技术干货\n\n# Three Ways to Schedule\nOpenClaw supports three scheduling modes, and they cover pretty much every use case.\n\nCron expressions follow the standard five-field format you probably know from Linux. `0 8 * * *` means \"every day at 8 AM.\" `*/30 9-17 * * 1-5` means \"every 30 minutes during business hours, weekdays only.\" Tools like crontab.guru make writing these painless. [...] Interval scheduling with `--every` is simpler. `--every 30m` runs every 30 minutes. `--every 6h` runs every six hours. No syntax to remember.\n\nOne-time jobs with `--at` fire once and disappear. Good for \"remind me at 3 PM\" situations.\n\n## Isolated Sessions: The One Setting That Saves You Money\n\nEvery cron job can run in the main session (sharing your conversation history) or in an isolated session (fresh context each time). This sounds like a minor detail. It is not.",
     "excerpt": "# Three Ways to Schedule\nOpenClaw supports three scheduling modes, and they cover pretty much every use case.\n\nCron expressions follow the standard fi...",
-    "date": "2026-12-15T07:10:03.495Z",
+    "date": "2026-12-15T23:55:33.005Z",
     "readTime": "3分钟",
     "tags": [
       "OpenClaw",
@@ -111,11 +97,11 @@
     "source": "https://clawhosters.com/blog/posts/openclaw-cron-jobs-proactive-automation"
   },
   {
-    "id": "op-1797318603495-kcbc",
+    "id": "op-1797378933005-2ar5",
     "title": "🦞 Cron Jobs in OpenClaw: Scheduling Recurring Agent Tasks",
     "content": "OpenClaw 技术干货\n\n# Cron Jobs in OpenClaw: Scheduling Recurring Agent Tasks\n## OpenClaw's Scheduling Model: How It Actually Works\nSend alerts for critical shortages \"\"\", tools=[ Tool.database_query, Tool.slack_notify, Tool.email_send, ], model=\"openclaw-default\", max_tokens_per_run=4000, ) # Schedule it inventory_checker.schedule( cron(\"0 8 * * *\"), # Every day at 8am timezone=\"America/New_York\", retry_policy={ \"max_retries\": 3, \"backoff\": \"exponential\", \"initial_delay_seconds\": 30, }, on_failure=\"notify\", notify_channel=\"slack:#ops-alerts\", )`\n\nLet's break down what's happening here because every line matters. [...] \n### The Schedule Definition\n`┌───────── minute (0–59) │ ┌─────── hour (0–23) │ │ ┌───── day of month (1–31) │ │ │ ┌─── month (1–12) │ │ │ │ ┌─ day of week (0–7, where 0 and 7 = Sunday) │ │ │ │ │ * * * * *`\n\nSome practical examples:\n\n`cron(\"0 9 * * 1\") # Every Monday at 9am cron(\"*/30 * * * *\") # Every 30 minutes cron(\"0 0 1 * *\") # First day of every month at midnight cron(\"0 8,17 * * 1-5\") # 8am and 5pm, weekdays only`",
     "excerpt": "# Cron Jobs in OpenClaw: Scheduling Recurring Agent Tasks\n## OpenClaw's Scheduling Model: How It Actually Works\nSend alerts for critical shortages \"\"\"...",
-    "date": "2026-12-15T07:10:03.495Z",
+    "date": "2026-12-15T23:55:33.005Z",
     "readTime": "4分钟",
     "tags": [
       "OpenClaw",
@@ -128,11 +114,11 @@
     "source": "https://www.shopclawmart.com/blog/cron-jobs-scheduling-openclaw"
   },
   {
-    "id": "op-1797318603495-urry",
+    "id": "op-1797378933005-njxe",
     "title": "🦞 OpenClaw Cron Jobs: Automate Your AI Agent's Daily Tasks — OpenClaw Playbook Blog",
     "content": "OpenClaw 技术干货\n\n# OpenClaw Cron Jobs: Automate Your AI Agent's Daily Tasks\n## Schedules: When Things Run\n### Fixed Interval (`--every`)\nRuns at a fixed interval in milliseconds (or use the CLI's human-friendly duration format).\n\n`openclaw cron add \\ --name \"Health ping\" \\ --every \"30m\" \\ --session isolated \\ --message \"Check all services are responding.\" \\ --announce`\n\n### Cron Expression (`--cron`)\n\nStandard 5-field (or 6-field with seconds) cron expressions, with optional timezone. If you've used crontab before, you know this. [...] `# Every weekday at 9 AM Eastern openclaw cron add \\ --name \"Daily standup prep\" \\ --cron \"0 9 * * 1-5\" \\ --tz \"America/New_York\" \\ --session isolated \\ --message \"Prepare today's standup notes.\" \\ --announce # Every Sunday at 6 PM openclaw cron add \\ --name \"Weekly review\" \\ --cron \"0 18 * * 0\" \\ --tz \"Asia/Calcutta\" \\ --session isolated \\ --message \"Generate the weekly project review.\" \\ --model opus \\ --thinking high \\ --announce` [...] One smart detail: recurring top-of-hour schedules (like `0 * * * *`) get a deterministic per-job stagger of up to 5 minutes. This prevents all your jobs from firing simultaneously. You can override this with `--exact` for precise timing or `--stagger 30s` for custom windows.\n\n## Delivery: Getting Results Where You Need Them\n\nThe real power of OpenClaw cron is delivery routing. Isolated jobs can send their output directly to any configured channel:",
     "excerpt": "# OpenClaw Cron Jobs: Automate Your AI Agent's Daily Tasks\n## Schedules: When Things Run\n### Fixed Interval (`--every`)\nRuns at a fixed interval in mi...",
-    "date": "2026-12-15T07:10:03.495Z",
+    "date": "2026-12-15T23:55:33.005Z",
     "readTime": "5分钟",
     "tags": [
       "OpenClaw",
@@ -146,11 +132,11 @@
     "source": "https://www.openclawplaybook.ai/blog/openclaw-cron-jobs"
   },
   {
-    "id": "op-1797318603495-ho6p",
+    "id": "op-1797378933005-c469",
     "title": "🦞 cron-scheduling - OpenClaw Skill by gitgoodordietrying",
     "content": "OpenClaw 技术干货\n\n# cron-scheduling\n🔗 Copy link X Share on X in LinkedIn f Facebook ✉ Email\n````\n```\n┌───────── minute (0-59)\n│ ┌─────── hour (0-23)\n│ │ ┌───── day of month (1-31)\n│ │ │ ┌─── month (1-12 or JAN-DEC)\n│ │ │ │ ┌─ day of week (0-7, 0 and 7 = Sunday, or SUN-SAT)\n│ │ │ │ │\n* * * * * command\n```\n\n### Common schedules\n\n```bash\n# Every minute\n* * * * * /path/to/script.sh\n\n# Every 5 minutes\n*/5 * * * * /path/to/script.sh\n\n# Every hour at :00\n0 * * * * /path/to/script.sh\n\n# Every day at 2:30 AM\n30 2 * * * /path/to/script.sh [...] \n\n# Every Monday at 9:00 AM\n0 9 * * 1 /path/to/script.sh\n\n# Every weekday at 8:00 AM\n0 8 * * 1-5 /path/to/script.sh\n\n# First day of every month at midnight\n0 0 1 * * /path/to/script.sh\n\n# Every 15 minutes during business hours (Mon-Fri 9-17)\n*/15 9-17 * * 1-5 /path/to/script.sh\n\n# Twice a day (9 AM and 5 PM)\n0 9,17 * * * /path/to/script.sh\n\n# Every quarter (Jan, Apr, Jul, Oct) on the 1st at midnight\n0 0 1 1,4,7,10 * /path/to/script.sh [...] \n\n# Every Sunday at 3 AM\n0 3 * * 0 /path/to/script.sh\n```\n\n### Special strings (shorthand)\n\n```bash\n@reboot    /path/to/script.sh   # Run once at startup\n@yearly    /path/to/script.sh   # 0 0 1 1 *\n@monthly   /path/to/script.sh   # 0 0 1 * *\n@weekly    /path/to/script.sh   # 0 0 * * 0\n@daily     /path/to/script.sh   # 0 0 * * *\n@hourly    /path/to/script.sh   # 0 * * * *\n```",
     "excerpt": "# cron-scheduling\n🔗 Copy link X Share on X in LinkedIn f Facebook ✉ Email\n````\n```\n┌───────── minute (0-59)\n│ ┌─────── hour (0-23)\n│ │ ┌───── day of ...",
-    "date": "2026-12-15T07:10:03.495Z",
+    "date": "2026-12-15T23:55:33.005Z",
     "readTime": "5分钟",
     "tags": [
       "OpenClaw",
@@ -160,5 +146,21 @@
       "定时任务"
     ],
     "source": "https://openclawdir.com/skills/cron-scheduling-m7r9r9"
+  },
+  {
+    "id": "op-1797378933005-yx7l",
+    "title": "🦞 How Does OpenClaw Cron Scheduling Work? - OpenClaw FAQ",
+    "content": "OpenClaw 技术干货\n\n# How Does OpenClaw Cron Scheduling Work?\n## Delivery\n`# Add a recurring cron job openclaw cron add \"Check my inbox and summarize unread emails\" \\ --schedule \"0 8 * * *\" \\ --announce --channel telegram --to \"your-chat-id\" # One-shot reminder openclaw cron add \"Remind me to call the dentist\" \\ --at \"2025-01-20T14:00:00\" # List jobs openclaw cron list # Edit delivery openclaw cron edit --announce --channel slack`\n\n#### Ready to schedule automations?\n\nSign up and set up recurring tasks with OpenClaw cron.\n\nTry OpenClaw Cloud →",
+    "excerpt": "# How Does OpenClaw Cron Scheduling Work?\n## Delivery\n`# Add a recurring cron job openclaw cron add \"Check my inbox and summarize unread emails\" \\ --s...",
+    "date": "2026-12-15T23:55:33.005Z",
+    "readTime": "2分钟",
+    "tags": [
+      "OpenClaw",
+      "AI 工具",
+      "自动化",
+      "技术干货",
+      "定时任务"
+    ],
+    "source": "https://openclawai.io/faq/openclaw-cron-scheduling"
   }
 ]
